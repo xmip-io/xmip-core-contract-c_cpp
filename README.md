@@ -3,15 +3,18 @@
 An example, and no part of Xmip: a content contract written twice, once in C
 and once in C++, each a shared library of its own that a node opens through
 the module boundary, `include/xmip_module.h` in
-[xmip-core-abi](https://github.com/xmip-io/xmip-core-abi) (ADR-0012). The
-owner, 2026-11-28: *contract-c and contract-cpp can be in contract-c_cpp*.
+[xmip-core-abi](https://github.com/xmip-io/xmip-core-abi) (architecture
+decision record ADR-0012). The owner, 2026-11-28: *contract-c and
+contract-cpp can be in contract-c_cpp*. It is Apache-2.0, so a module made
+from it stays its author's (ADR-0023, amendment 2026-11-28).
 
 ## What it shows
 
 The two files lie side by side in `src/`, and either builds alone:
 
 - `src/contract.c` is the reference the Go, Java and Python examples follow.
-  It exports `xmip_create_module_v1`, refuses a host of another ABI version
+  It exports `xmip_create_module_v1`, refuses a host of another application
+  binary interface (ABI) version
   with the module left untouched, and fills the contract table: the
   lifecycle (configure, start, stop), `load` keeping the descriptor a
   Location binds, `validate` reading the Stream to its end through the
@@ -34,6 +37,3 @@ checks, which is why none of Xmip's own modules is written in them (ADR-0042,
 amendment 2026-10-05). Either file compiles as a shared library with
 `module/foundation/abi/include` on the include path; nothing in the estate
 builds or loads it yet (open problem 236).
-
-The C++ file came from xmip-core-contract-cpp, merged here with its history
-on 2026-11-28.
